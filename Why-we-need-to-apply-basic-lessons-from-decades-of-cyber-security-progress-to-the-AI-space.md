@@ -1,18 +1,18 @@
 # TLDR
 
-**TODO**
+We've accrued so much knowledge of cyber basics in the past, but are currently repeating basic mistakes in AI usage. This includes affording more leniency to attack success rates for prompt injection than we ever would for attacks like SQL injection; giving agents more permissions than are necessary, in pursuit of autonomy/efficiency; and forgetting to limit or properly catalogue the blast radius. We're publicly exposing systems we inherently cannot adequately secure, not properly segmenting them off, and doing so without fully understanding this reality. But we can learn basics again quickly - below, I try to outline a few examples of old meets new, and offer some suggestions.
 
 # Intro
 
-Through decades of cyber security progress, we as an industry have learned some major lessons - these have mostly carried over from one new technological evolution to the next. Concepts like input validation, the principle of least privilege, authentication / authorization, zero trust, tight/continuous, asset inventories, supply chain risk, etc... These mostly carried over from on-premise pentesting to cloud-native, from Perimeter focus to Identity, from traditional AppSec to Mobile to Secure SDLC... new frontiers; same principles. So why does AI so far feel a bit different then?
+Through decades of cyber security progress, we as an industry have learnt some major lessons - these have mostly carried over from one new technological evolution to the next. Concepts like input validation, the principle of least privilege, authentication / authorization, zero trust, tight/continuous asset inventories, supply chain risk, etc... These mostly carried over from on-premise pentesting to cloud-native, from a Perimeter focus to an Identity one, from traditional AppSec to Mobile to Secure SDLC... new frontiers; same principles. So why does AI so far feel a bit different then?
 
-The one thing we shouldn't do is peddle FUD. The existential fear that AI will change everything, displace jobs, break software engineering/X industry, etc. is (IMO) a bit OTT. It's a technological innovation like others, and there are lessons we have already learnt that do us enormous benefit in adopting it securely. So why are we often not?
+The one thing we shouldn't do is peddle FUD. The existential fear that AI will change everything, displace jobs, break software engineering/X industry, etc. is (IMO) a bit OTT. It's a technological innovation like others, and there are lessons we have already learnt that can lend us enormous benefits in adopting it securely. So why are we often not?
 
-Bluntly, the pace of technological improvement, speed of new features, and applicability to large quantities businesses (look at the impact of agents on software engineering in the last 6 months) means orgs are tripping over themselves to use AI. And somewhat forgetting the basics: putting inherently insecure systems on the public Internet...
+Bluntly, the pace of technological improvement, speed of new features, and applicability to large quantities of businesses (look at the impact of agents on software engineering in the last 6 months) means orgs are tripping over themselves to use AI. And somewhat forgetting the basics: putting inherently insecure systems on the public Internet...
 
-So what can we do differently?
+So where we can we see this historical parallels of mistakes, and what can we do differently?
 
-[Note: I've got a quick agent-coded app to compare "old" attack types & defences to the new, to help visualise this, and will show some screenshots from that throughout. Not shared the code for that yet, but probs will in future]
+**[Note: I've got a quick agent-coded app (h/t Claude Code!) to compare "old" attack types & defences to the new, to help visualise this, and will show some screenshots from that throughout. Not shared the code for that yet, but probs will in future]**
 
 # Examples of where we're going wrong
 
@@ -32,7 +32,7 @@ For that reason, prompt injection will likely forever prove very hard to "solve"
 
 So the short answer is: for right now, if you have a system using AI, it likely will be vulnerable to prompt injection. That goes for apps you're developing which use it for back-end logic, agents used in areas like email/Slack, or indeed personal agents. You cannot completely resist the fundamental issue - so lean on other known lessons (below), e.g. input validation, output sanitisation, sandboxing, least privilege, etc. And questioning how widely you need to expose that system?
 
-## The principle of least privilege. Agents, permissions, sandboxing, etc. Limit the damage.
+## The principle of least privilege (permissions, sandboxing, etc). Limit the damage.
 
 Following on from the above then, if the attack vector is (currently) kinda unsolvable... then we need to do what we've always known to do in cyber: limit the blast radius.
 
@@ -45,7 +45,7 @@ Again, this is not something new. This is something we've attempted to do for de
 
 ## What happened to zero trust? The importance of inter-agent AuthN/Z.
 
-Let's not forget lessons we've learned from years of micro-service API architectures, containerisation, and the whole cloud-native/identity push for "zero trust". i.e. the basic idea that we should always validate identity, and never assume that something is trusted just because it's inside a corporate boundary - not least because that concept of a boundary has been heavily eroded in a post-perimeter and increasingly BYOD world of cloud-native/SaaS-reliant orgs.
+Let's not forget lessons we've learnt from years of micro-service API architectures, containerisation, and the whole cloud-native/identity push for "zero trust". i.e. the basic idea that we should always validate identity, and never assume that something is trusted just because it's inside a corporate boundary - not least because that concept of a boundary has been heavily eroded in a post-perimeter and increasingly BYOD world of cloud-native/SaaS-reliant orgs.
 
 And it has seemed to become an annoyingly increasing design pattern to allow inter-agent communication in an unauthenticated manner. i.e. for 1 agent to be in a completely privileged position to request services from another... this may sometimes bypass guardrails and safeguards designed to restrict harmful actions. i.e. if all the focus is at the "perimeter" / entry-point (trying to prevent prompt injection), then if/when it happens anyway, is it just internal free rein? This is exactly the sort of internal-smugness that led to years of SSRF attacks - an exact class of issue that e.g. AWS had to wrangle with for years due to an early lack of authentication on their IMDS endpoint (ref: [Hacking the Cloud](https://hackingthe.cloud/aws/exploitation/ec2-metadata-ssrf/) & [AWS](https://aws.amazon.com/blogs/security/get-the-full-benefits-of-imdsv2-and-disable-imdsv1-across-your-aws-infrastructure/)). Those AWS posts are from 2020 & 2023... we should not be re-learning the same lesson in 2026.
 
@@ -55,21 +55,34 @@ There are various means of introducing authentication into agent-to-agent comms,
 
 ## The importance of restricting inbound comms from untrusterd domains... old school: phishing delivery; now: indirect prompt injection.
 
-**TODO**
+With the awareness that prompt injection as a vulnerability class is very hard to solve, and with the awareness that agents usually have very heightened / autonomous permissions... then arguably the debate should focus not just on limiting the success of the attack, but the ability of the payload to reach the vulnerable system. For years, this has been a key control against phishing - we know phishing is eventually going to work against some users, so let's make it harder to reach those users. This has included controls such as email filtering & controls, flagging known-bad domains, etc.
 
-Air-gap point here? DMZs
+More recently, phishing controls have shifted to browser-based protections, as phishing methods have become multi-modal and not just email - i.e. Slack, Teams, etc. - and targets have become identity/credentials rather than endpoints. And evolving categories of techniques, such as consent phishing, ClickFix, etc. (ref: [Push](https://github.com/pushsecurity/saas-attacks)), have meant defences have needed to evolve accordingly.
 
-email and inbound filtering, browser-based plugins and protections, re-exploring
-browser isolation
+The comparison here is salient in an AI world too - where prompt injection is hard to solve, we cannot really afford to have the exposed attack surface for delivering that to be unlimited. This is a key issue with systems like OpenClaw - where the attack surface could be _any_ inbound message, defence is very hard. Similarly, consider the use of AI agents in email clients - then some hidden HTML text smuggling an indirect prompt injection payload could convince the agent to exfiltrate sensitive data, leverage integrations to O365 more broadly, or more.
 
-Airgapping between corporate and dev/operational environments - especially where AI email assistants are used - is not just a legacy defence posture. Arguably it may be needed as we reckon with the age of agents and the sheer difficulty of solving prompt injection.
+Restricting down inbound email traffic with all the good controls we've explored for years helps reduce that attack surface. But largely does not touch delivery via other methods - so browser-based protections (plugins etc), browser isolation, and running the agent in a least-privilegd/sandboxed mode should help further.
+
+It is also worth re-considering the most legacy of legacy restrictions: air-gapping. Do we need a hard network segmentation restriction between low-trust systems that can receive arbitrary comms in from the Internet, and high-trust internal systems such as those that host production dev systems. Similarly, worth ensuring we've done the basics right re: concepts like DMZs.
 
 ## Supply chain risks - both direct and second-order. It's still SaaS companies, but new types.
 
-**TODO**
+The industry has been through an evolution with better understanding supply chain risk posed by a whole new tranche of suppliers - SaaS companies. The threat model moved from a small number of trusted 3rd parties, whose on-premise data centres we understood/reviewed, to a huge list of cloud-native SaaS companies that we need for everyday business tasks (AWS/Microsoft/Google, Slack, Twilio, Salesforce, Workday, etc etc). The lessons here - over many years - included:
+* Understanding if the vendors support our preferred enterprise-level AuthZ mechanisms
+* Encryption between systems
+* Private connectivity e.g. with VPCs
+* Expectations around log sources
+* Whether the vendor was single-tenanted or multi- (i.e. our data munged in with other companies')
+* Prior pentest reports
+* More trusted vendors (i.e. the big boys like our cloud providers) and smaller/riskier ones
+* How to do vendor security reviews in general in a SaaS age
+* That supplier's suppliers... 4th party risks etc.
 
+That isn't to say everything is perfect with SaaS security - there's still frequent breaches (ref: [Snowflake breach, Wikipedia](https://en.wikipedia.org/wiki/Snowflake_data_breach)). But we have learnt a lot of crucial lessons and the area has matured a lot - we would be daft to ignore those.
 
-Tho the SaaS risk has moved from just e.g. cloud/comms companies to now e.g. AI company.
+AI is a new technological evolution, but for a vast vast majority of enterprise usage, it is still effectively us dealing with a SaaS business. While the application/use-case is hugely different from e.g. a Salesforce to an OpenAI... we should still feel comfortable we're checking the basics we would check with any SaaS company, to properly understand the risk.
+
+[Obviously orgs could run open weight models like Qwen, DeepSeek, etc, but I'm assuming here most big enterprises probably aren't]
 
 You're giving all your data to a 3rd party company. Are you comfortable with their security posture? Is your data / code being used to train models or not? Can you layer in additional restrictions that are important to your org's security (integration with existing vulnerability / asset management tooling, your own IdP, etc.)? It may be the answer to some of these is no and you take a business decision to accept that risk because of the upside... but you should at least be doing so knowingly.
 
@@ -83,7 +96,7 @@ Irrespective of the category of the asset - whether an app we produce with AI, 3
 
 ## Detection engineering. Failures will happen, blast radiuses will be exceeded... so how do we detect & respond?
 
-A primary factor we've learned over years of endpoint compromise (and more recently in the cloud) is that breaches will happen - the right approach is not to eliminate the chances of breach completely, but to plan how we best detect & respond to those breaches when they happen. This means different things depending on the system - different log sources, different maturity of systems, different means of collecting and aggregating logs, different certainty of malicious intent (ref: [excellent early content on cloud detection](https://www.nojones.net/assets/slides/fsecure_labs-defcon-2020-cloud-native-attack-detection-and-simulation.pdf), different automation of triage and response). But the core principles should remain - for example:
+A primary factor we've learnt over years of endpoint compromise (and more recently in the cloud) is that breaches will happen - the right approach is not to eliminate the chances of breach completely, but to plan how we best detect & respond to those breaches when they happen. This means different things depending on the system - different log sources, different maturity of systems, different means of collecting and aggregating logs, different certainty of malicious intent (ref: [excellent early content on cloud detection](https://www.nojones.net/assets/slides/fsecure_labs-defcon-2020-cloud-native-attack-detection-and-simulation.pdf), different automation of triage and response). But the core principles should remain - for example:
 * We should be reviewing logs
 * We should know what bad could look like
 * We should leverage sensible automation where we can
@@ -107,3 +120,5 @@ So - we know the solutions; we've been here before; so why are these somewhat ba
 * Over keenness to adopt the new shiny tech. Fear of getting left behind.
 * Huge efficiency gains from doing so... i.e. you can't afford not to. Business competitiveness.
 * Pace of tech advancement > pace of regulation/governance. Focus is on innovation, not security/safety.
+
+It's my hope that by taking a beat and pausing to look backwards at what we've done in the past, we can learn from history rather than repeat its mistakes.
