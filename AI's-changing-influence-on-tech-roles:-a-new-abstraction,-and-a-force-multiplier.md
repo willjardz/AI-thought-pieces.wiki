@@ -1,0 +1,10 @@
+**TODO**
+
+i.e. folks worry it's an existential threat, and will lead to huge loss of jobs (ref: the Square cuts recently), but I think it's more just ra changing shape of roles
+
+It's a force multiplier - if your force was 0 before, it's still 0 (you need to know what any tool you're using does, or you'll hurt yourself...), but can massively level up attackers & defenders (or programmers, as the more common comparison point). But then the elite engineers/practitioners become the ones adept at leveraging AI to execute their workflows quicker/better, vs. ones who put fingers in their ears. Also new tranche of roles start to exist (prompt engineers, AI alignment, harness/orchestration building, new types of testing, etc etc)
+(ref: this cool tweet on the topic, and the litany of quote RTs, from [Stephen Sims](https://x.com/Steph3nSims/status/2030477229164294333))
+
+Also people get aggy that e.g. it'll make programmers atrophy and forget how to do the basics. I view it more as a new abstraction. Did people not complain when languages like Java came along that the loss of people having to manage their own memory space as in C would be a huge detriment? Or for example when Cloud came along, people theorised that traditional Inf jobs would die out... but they didn't, just the quantities changed. Hugely more Cloud, IaC, Identity, etc jobs, just maybe fewer Firewall Engineers. People get existential dread mode-y, til they realise it's a helpful new abstraction layer to allow them to automate more repetitive actions and focus on harder / bigger tasks. That is the case with any automation, surely - and in tech/computing, the case with any new layer of abstraction.
+
+Bunch of other useful comparisons from history in that tweet form Simon (e.g. Mobile scaring App dev folks; the Cloud vs. On-prem point; virtualisation, SaaS, containerisation, SAST, etc etc etc)... again, let's learn from history here and keep cooler heads.
