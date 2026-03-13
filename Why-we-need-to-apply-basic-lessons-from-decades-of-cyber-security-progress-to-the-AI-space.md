@@ -34,6 +34,9 @@ Actually, a more apt comparison than SQLi may be Citrix breakouts or phone jailb
 
 So the short answer is: for right now, if you have a system using AI, it likely will be vulnerable to prompt injection. That goes for apps you're developing which use it for back-end logic, agents used in areas like email/Slack, or indeed personal agents. You cannot completely resist the fundamental issue - so lean on other known lessons (below), e.g. input validation, output sanitisation, sandboxing, least privilege, etc. And questioning how widely you need to expose that system?
 
+![Chord view of old attacks mapped to prompt injection](https://github.com/willjardz/AI-thought-pieces/blob/main/Images/PromptInj_chord.png)
+![Matrix view of old attacks mapped to prompt injection](https://github.com/willjardz/AI-thought-pieces/blob/main/Images/PromptInj_matrix.png)
+
 ## The principle of least privilege (permissions, sandboxing, etc). Limit the damage.
 
 Following on from the above then, if the attack vector is (currently) kinda unsolvable... then we need to do what we've always known to do in cyber: limit the blast radius.
